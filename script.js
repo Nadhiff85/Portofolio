@@ -345,6 +345,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // -----------------------------------------------------------------
+    // 6B. SOSIAL MEDIA OVERLAY MODAL (KEEPS AUDIO PLAYING SEAMLESSLY)
+    // -----------------------------------------------------------------
+    const socialModal = document.getElementById('socialModal');
+    const socialModalClose = document.getElementById('socialModalClose');
+    const socialBackBtn = document.getElementById('socialBackBtn');
+
+    if (socialModal) {
+        const openSocialModal = (e) => {
+            e.preventDefault();
+            socialModal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeSocialModal = () => {
+            socialModal.classList.remove('is-open');
+            document.body.style.overflow = '';
+        };
+
+        document.querySelectorAll('[data-open-social]').forEach((trigger) => {
+            trigger.addEventListener('click', openSocialModal);
+        });
+
+        if (socialModalClose) socialModalClose.addEventListener('click', closeSocialModal);
+        if (socialBackBtn) socialBackBtn.addEventListener('click', closeSocialModal);
+        socialModal.addEventListener('click', (e) => {
+            if (e.target === socialModal) closeSocialModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && socialModal.classList.contains('is-open')) closeSocialModal();
+        });
+    }
+
+    // -----------------------------------------------------------------
     // 7. SMOOTH SCROLL REVEAL
     // -----------------------------------------------------------------
     const reveals = document.querySelectorAll('.reveal');
