@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
     <title>Portofolio Nadhif Azhar</title>
-    <link rel="stylesheet" href="style.css?v=20">
+    <link rel="stylesheet" href="style.css?v=21">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
@@ -30,6 +30,12 @@
 </head>
 
 <body class="gate-locked">
+    <script>
+        if (sessionStorage.getItem('portfolio_entered') === '1' || window.location.hash === '#home') {
+            document.body.classList.remove('gate-locked');
+            document.documentElement.classList.add('skip-welcome');
+        }
+    </script>
     <!-- Welcome Entry Gate (Ensures 100% Reliable Music Playback Across All Browsers & Phones) -->
     <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-label="Selamat datang di Portofolio Nadhif Azhar">
         <div class="welcome-window">
@@ -737,7 +743,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=20"></script>
+    <script src="script.js?v=21"></script>
 </body>
 
 </html>

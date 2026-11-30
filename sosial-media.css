@@ -1,4 +1,4 @@
-@import url("style.css?v=17");
+@import url("style.css?v=21");
 
 body {
     min-height: 100vh;
@@ -25,12 +25,38 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.65rem 1.1rem;
+    padding: 0.55rem 1rem;
     background: var(--mint);
     border-bottom: var(--line);
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
+    gap: 0.5rem;
+}
+
+.mini-music-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.28rem 0.68rem;
+    background: var(--surface);
+    border: var(--line-thin);
+    border-radius: var(--radius-pill);
+    box-shadow: 2px 2px 0 var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.14s var(--ease), background-color 0.2s ease;
+}
+
+.mini-music-btn.is-playing {
+    background: var(--yellow);
+}
+
+.mini-music-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
 }
 
 .profile-section {

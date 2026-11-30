@@ -112,6 +112,10 @@ body.gate-locked {
     overflow: hidden;
 }
 
+.skip-welcome .welcome-gate {
+    display: none !important;
+}
+
 .welcome-gate {
     position: fixed;
     inset: 0;

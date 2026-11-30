@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
     <title>Sosial Media | Nadhif Azhar</title>
-    <link rel="stylesheet" href="sosial-media.css?v=12">
+    <link rel="stylesheet" href="sosial-media.css?v=13">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -23,10 +23,15 @@
 </head>
 
 <body>
+    <audio id="bgMusic" autoplay preload="auto" loop src="tulus-interaksi.mp3"></audio>
+
     <main class="bio-window">
         <!-- Retro Window Bar -->
         <div class="bio-window-bar">
-            <span></span>
+            <button type="button" id="socialMusicBtn" class="mini-music-btn" aria-label="Putar atau jeda musik" aria-pressed="false">
+                <i id="socialMusicIcon" class="fas fa-play" aria-hidden="true"></i>
+                <span id="socialMusicLabel">Tulus - Interaksi</span>
+            </button>
             <span class="window-controls" aria-hidden="true">
                 <span class="win-dot dot-red"></span>
                 <span class="win-dot dot-yellow"></span>
@@ -81,7 +86,7 @@
                 <i class="fas fa-arrow-right arrow" aria-hidden="true"></i>
             </a>
 
-            <a href="index.html" class="link-card website">
+            <a href="index.html#home" id="backToPortfolio" class="link-card website">
                 <span class="icon-box"><i class="fas fa-arrow-left" aria-hidden="true"></i></span>
                 <span class="link-meta">
                     <span class="link-text">Kembali ke Portofolio</span>
@@ -96,5 +101,95 @@
             <p>&copy; 2026 Nadhif Azhar</p>
         </footer>
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.getElementById('socialMusicBtn');
+            const icon = document.getElementById('socialMusicIcon');
+            const backLink = document.getElementById('backToPortfolio');
+
+            sessionStorage.setItem('portfolio_entered', '1');
+
+            if (!audio) return;
+            audio.volume = 0.45;
+            let userPaused = sessionStorage.getItem('music_playing') === '0';
+            const savedTime = parseFloat(sessionStorage.getItem('music_time') || '0');
+
+            const syncUI = (playing) => {
+                if (icon) icon.className = playing ? 'fas fa-pause' : 'fas fa-play';
+                if (btn) {
+                    btn.classList.toggle('is-playing', playing);
+                    btn.setAttribute('aria-pressed', String(playing));
+                }
+            };
+
+            audio.addEventListener('play', () => {
+                syncUI(true);
+                sessionStorage.setItem('music_playing', '1');
+            });
+
+            audio.addEventListener('pause', () => {
+                syncUI(false);
+                if (userPaused) sessionStorage.setItem('music_playing', '0');
+            });
+
+            audio.addEventListener('timeupdate', () => {
+                if (!audio.paused) {
+                    sessionStorage.setItem('music_time', String(audio.currentTime));
+                }
+            });
+
+            const saveState = () => {
+                sessionStorage.setItem('portfolio_entered', '1');
+                sessionStorage.setItem('music_time', String(audio.currentTime || 0));
+                sessionStorage.setItem('music_playing', audio.paused ? '0' : '1');
+            };
+            window.addEventListener('pagehide', saveState);
+            window.addEventListener('beforeunload', saveState);
+            if (backLink) backLink.addEventListener('click', saveState);
+
+            const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
+            const removeUnlock = () => unlockEvents.forEach((ev) => document.removeEventListener(ev, unlock, true));
+            const unlock = (e) => {
+                if (userPaused || (btn && btn.contains(e.target))) {
+                    removeUnlock();
+                    return;
+                }
+                audio.play().then(removeUnlock).catch(() => {});
+            };
+
+            const resumeAudio = () => {
+                if (Number.isFinite(savedTime) && savedTime > 0 && (!audio.duration || savedTime < audio.duration)) {
+                    try { audio.currentTime = savedTime; } catch {}
+                }
+                if (!userPaused) {
+                    audio.play().catch(() => {
+                        unlockEvents.forEach((ev) => document.addEventListener(ev, unlock, { capture: true, passive: true }));
+                    });
+                }
+            };
+
+            if (audio.readyState >= 1) {
+                resumeAudio();
+            } else {
+                audio.addEventListener('loadedmetadata', resumeAudio, { once: true });
+                if (!userPaused) audio.play().catch(() => {});
+            }
+
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    removeUnlock();
+                    if (!audio.paused) {
+                        userPaused = true;
+                        audio.pause();
+                    } else {
+                        userPaused = false;
+                        audio.play().catch(() => {});
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>

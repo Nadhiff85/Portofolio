@@ -110,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (musicIcon) musicIcon.className = 'fas fa-pause';
             musicBtn.setAttribute('aria-pressed', 'true');
             musicBtn.setAttribute('aria-label', 'Jeda musik');
+            sessionStorage.setItem('music_playing', '1');
         });
 
         audio.addEventListener('pause', () => {
@@ -117,6 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (musicIcon) musicIcon.className = 'fas fa-play';
             musicBtn.setAttribute('aria-pressed', 'false');
             musicBtn.setAttribute('aria-label', 'Putar musik');
+            if (userPaused) {
+                sessionStorage.setItem('music_playing', '0');
+            }
         });
 
         audio.addEventListener('timeupdate', () => {
@@ -126,7 +130,17 @@ document.addEventListener('DOMContentLoaded', () => {
             if (playerTime) {
                 playerTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
             }
+            if (!audio.paused) {
+                sessionStorage.setItem('music_time', String(audio.currentTime));
+            }
         });
+
+        const saveAudioBeforeLeave = () => {
+            sessionStorage.setItem('music_time', String(audio.currentTime || 0));
+            sessionStorage.setItem('music_playing', audio.paused ? '0' : '1');
+        };
+        window.addEventListener('pagehide', saveAudioBeforeLeave);
+        window.addEventListener('beforeunload', saveAudioBeforeLeave);
 
         audio.addEventListener('loadedmetadata', () => {
             if (playerTime) {
@@ -176,6 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const dismissWelcomeGate = (shouldPlay) => {
+            sessionStorage.setItem('portfolio_entered', '1');
             if (welcomeGate) {
                 welcomeGate.classList.add('is-dismissed');
             }
@@ -199,11 +214,34 @@ document.addEventListener('DOMContentLoaded', () => {
             enterWithMusicBtn.addEventListener('click', () => dismissWelcomeGate(true));
         }
 
-        // Jika tidak ada welcome gate, coba autoplay langsung
-        if (!welcomeGate) {
-            tryAutoplay();
-            audio.addEventListener('canplay', tryAutoplay, { once: true });
-            window.addEventListener('load', tryAutoplay, { once: true });
+        // Jika sudah pernah masuk di sesi ini (misal kembali dari halaman Sosial Media),
+        // langsung lanjutkan lagu dari detik terakhir tanpa menampilkan welcome screen lagi.
+        const gateSkipped = document.documentElement.classList.contains('skip-welcome');
+        const savedTime = parseFloat(sessionStorage.getItem('music_time') || '0');
+        const wasPlaying = sessionStorage.getItem('music_playing') !== '0';
+
+        if (gateSkipped || !welcomeGate) {
+            sessionStorage.setItem('portfolio_entered', '1');
+            const seekAndResume = () => {
+                if (Number.isFinite(savedTime) && savedTime > 0 && (!audio.duration || savedTime < audio.duration)) {
+                    try { audio.currentTime = savedTime; } catch {}
+                }
+                if (wasPlaying) {
+                    tryAutoplay();
+                } else {
+                    userPaused = true;
+                }
+            };
+
+            if (audio.readyState >= 1) {
+                seekAndResume();
+            } else {
+                audio.addEventListener('loadedmetadata', seekAndResume, { once: true });
+                if (wasPlaying) tryAutoplay();
+            }
+            window.addEventListener('load', () => {
+                if (wasPlaying && !userPaused && audio.paused) tryAutoplay();
+            }, { once: true });
         }
 
         musicBtn.addEventListener('click', async () => {
