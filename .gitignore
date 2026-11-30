@@ -1,0 +1,10 @@
+# Mockup konsep desain lama (tidak dipakai di halaman live)
+konsep-ui/
+
+# File sampah OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="origin">
+    <meta name="description" content="Portofolio Nadhif Azhar, mahasiswa semester 5 Sistem Informasi UIN Datokarama Palu.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Portofolio Nadhif Azhar">
+    <meta property="og:description" content="Portofolio Nadhif Azhar, mahasiswa Sistem Informasi UIN Datokarama Palu. Berisi karya desain antarmuka, aplikasi web, hobi, dan pengalaman kompetisi futsal.">
+    <meta property="og:image" content="Nadhif.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portofolio Nadhif Azhar">
+    <meta name="twitter:description" content="Portofolio Nadhif Azhar, mahasiswa Sistem Informasi UIN Datokarama Palu.">
+    <meta name="twitter:image" content="Nadhif.jpg">
+    <meta name="theme-color" content="#faf7f0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <title>Portofolio Nadhif Azhar</title>
+    <link rel="stylesheet" href="style.css?v=17">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Top Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Sticky Architectural Navigation -->
+    <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <div class="nav-inner">
+            <a class="brand" href="#home">Nadhif</a>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi"
+                aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#Projek">Projek</a>
+                <a href="#Hoby">Hobi</a>
+                <a href="#Pengalaman">Pengalaman</a>
+                <a href="#Mendaki-gunung">Mendaki</a>
+                <a href="sosial-media.html">Sosial Media</a>
+                <a class="nav-contact" href="#contact">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Audio Background -->
+    <audio id="bgMusic" autoplay preload="auto" loop src="tulus-interaksi.mp3"></audio>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <div class="hero-tag">Sistem Informasi, UIN Datokarama Palu</div>
+                    <h1>Nadhif Azhar</h1>
+
+                    <p class="hero-bio">
+                        Saya adalah seorang mahasiswa semester 5 Sistem Informasi di Universitas Islam Negeri Datokarama
+                        Palu.
+                        Website portofolio ini awalnya saya buat untuk mata kuliah Pemrograman Web dan terus saya
+                        kembangkan
+                        seiring bertambahnya karya yang saya bangun. Saya memiliki minat besar di bidang teknologi,
+                        desain
+                        antarmuka, dan pengembangan web. Selain itu, saya juga menyukai aktivitas outdoor seperti
+                        mendaki
+                        gunung dan berolahraga. Tujuan saya adalah untuk terus belajar, berkembang, dan menciptakan
+                        karya
+                        digital yang bermanfaat bagi banyak orang.
+                    </p>
+
+                    <div class="actions">
+                        <a class="button primary" href="#Projek">
+                            Lihat Projek <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a class="button" href="https://www.linkedin.com/in/nadhif-azhar-5979ab395" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                        </a>
+                        <a class="button" href="sosial-media.html">
+                            <i class="fas fa-share-nodes" aria-hidden="true"></i> Sosial Media
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Retro Desktop Frame + Portrait Window + Scrubbable Audio Player -->
+                <div class="desktop-stage">
+                    <div class="portrait-window" id="portraitWindow">
+                        <div class="window-chrome">
+                            <span></span>
+                            <div class="window-controls">
+                                <button type="button" class="win-dot dot-red" aria-label="Tutup (dekorasi)"
+                                    tabindex="-1"></button>
+                                <button type="button" class="win-dot dot-yellow" id="tiltToggleDot"
+                                    title="Luruskan / miringkan bingkai"
+                                    aria-label="Luruskan atau miringkan bingkai"></button>
+                                <button type="button" class="win-dot dot-green" id="maximizeDot" title="Perbesar foto"
+                                    aria-label="Perbesar foto"></button>
+                            </div>
+                        </div>
+                        <figure class="portrait-img-box" id="heroPortraitTrigger" data-lightbox
+                            data-filename="nadhif.jpg" data-caption="Nadhif Azhar">
+                            <img src="Nadhif.jpg" alt="Foto Nadhif Azhar">
+                        </figure>
+                    </div>
+
+                    <div class="retro-player" id="retroPlayer">
+                        <button id="musicToggleBtn" type="button" class="player-toggle" aria-label="Putar musik"
+                            aria-pressed="false">
+                            <i id="musicIcon" class="fas fa-play" aria-hidden="true"></i>
+                        </button>
+                        <div class="player-meta">
+                            <div class="player-top-row">
+                                <span class="player-title">Tulus - Interaksi</span>
+                                <span class="player-time" id="playerTime">0:00</span>
+                            </div>
+                            <div class="player-progress" id="playerProgress" role="progressbar"
+                                aria-label="Progres audio">
+                                <div class="player-progress-fill" id="playerProgressFill"></div>
+                            </div>
+                        </div>
+                        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Karya Pilihan Section -->
+        <section id="Projek" class="page-section section-surface-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-index">01 / PROJEK</span>
+                        <h2 class="section-title">Karya Pilihan</h2>
+                    </div>
+                    <div class="filter-bar" role="group" aria-label="Filter kategori proyek">
+                        <button type="button" class="filter-btn is-active" data-project-filter="all">Semua (6)</button>
+                        <button type="button" class="filter-btn" data-project-filter="uiux">UI/UX</button>
+                        <button type="button" class="filter-btn" data-project-filter="webapp">Web App</button>
+                        <button type="button" class="filter-btn" data-project-filter="sistem">Sistem Informasi</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Proyek 01: Figma Smart Home -->
+                    <article class="project-card reveal" data-category="uiux" data-accent="lavender">
+                        <div class="project-window-bar">
+                            <span></span>
+                            <span>UI/UX Design</span>
+                        </div>
+                        <div class="project-media">
+                            <figure>
+                                <div class="project-img-frame" data-lightbox data-filename="figma.jpg"
+                                    data-caption="Tampilan desain awal Smart Home dengan perintah suara">
+                                    <img src="figma.jpg" alt="Desain Figma Smart Home" loading="lazy" decoding="async">
+                                    <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                                </div>
+                                <figcaption>Tampilan desain awal Smart Home dengan perintah suara</figcaption>
+                            </figure>
+                        </div>
+                        <div class="project-body">
+                            <h3>Desain Figma Smart Home (Voice Control)</h3>
+                            <p>Proyek ini merupakan desain antarmuka Smart Home yang dikembangkan menggunakan Figma.
+                                Konsepnya berfokus pada kemudahan pengguna untuk mengontrol perangkat rumah seperti
+                                lampu dan AC dengan <em>perintah suara</em>. Desain dibuat dengan pendekatan minimalis,
+                                intuitif, dan ramah pengguna.</p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Figma</span>
+                                <span class="tech-tag">Voice UI</span>
+                                <span class="tech-tag">Prototyping</span>
+                            </div>
+                            <div class="project-footer">
+                                <a href="https://www.figma.com/proto/Hdlbuz1SjnqlTr659gmrOg/Tugas-IMK?node-id=1-340&p=f&t=8lalubAtivjUxV1l-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
+                                    class="button primary" target="_blank" rel="noopener noreferrer">
+                                    Lihat Prototipe <i class="fas fa-arrow-up-right-from-square btn-arrow"
+                                        aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 02: Website Manajemen Hotel -->
+                    <article class="project-card reveal" data-category="webapp" data-accent="mint">
+                        <div class="project-window-bar">
+                            <span></span>
+                            <span>Web Application</span>
+                        </div>
+                        <div class="project-media">
+                            <figure>
+                                <div class="project-img-frame" data-lightbox data-filename="website-manajemen-hotel.jpg"
+                                    data-caption="Tampilan halaman utama website manajemen hotel">
+                                    <img src="website%20manajemen%20hotel.jpg" alt="Website Manajemen Hotel" loading="lazy" decoding="async">
+                                    <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                                </div>
+                                <figcaption>Tampilan halaman utama website manajemen hotel</figcaption>
+                            </figure>
+                        </div>
+                        <div class="project-body">
+                            <h3>Website Manajemen Hotel Berbasis Web</h3>
+                            <p>Website ini dirancang untuk membantu proses reservasi, manajemen kamar, dan administrasi
+                                hotel secara digital. Dibangun menggunakan Python, HTML, dan CSS dengan tampilan modern,
+                                responsif, serta mudah digunakan oleh admin dan pelanggan.</p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                            </div>
+                            <div class="project-footer">
+                                <a href="https://2982897c-6411-4bc0-ae8a-046a28c44393-00-2qgt1u1uhcm2j.sisko.replit.dev/"
+                                    class="button primary" target="_blank" rel="noopener noreferrer">
+                                    Buka Website <i class="fas fa-arrow-up-right-from-square btn-arrow"
+                                        aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 03: Apotek Digital -->
+                    <article class="project-card reveal" data-category="sistem" data-accent="peach">
+                        <div class="project-window-bar">
+                            <span></span>
+                            <span>Sistem Informasi</span>
+                        </div>
+                        <div class="project-media">
+                            <figure>
+                                <div class="project-img-frame" data-lightbox data-filename="apotek_digital.png"
+                                    data-caption="Tampilan Dashboard Admin Aplikasi Apotek Digital">
+                                    <img src="apotek_digital.png" alt="Dashboard Admin Aplikasi Apotek Digital" loading="lazy" decoding="async">
+                                    <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                                </div>
+                                <figcaption>Tampilan Dashboard Admin Aplikasi Apotek Digital</figcaption>
+                            </figure>
+                        </div>
+                        <div class="project-body">
+                            <h3>Apotek Digital</h3>
+                            <p>Proyek ini merupakan sistem informasi apotek berbasis web yang dikembangkan menggunakan
+                                PHP, MySQL, dan CSS. Sistem ini dirancang untuk mengelola data obat, resep digital,
+                                transaksi penjualan, serta data pasien secara terintegrasi. Terdapat dua portal utama
+                                yaitu Portal Admin untuk apoteker dan staf dalam mengelola operasional apotek, serta
+                                Portal Pasien untuk melihat resep, memesan obat, dan riwayat pembelian. Dibangun dengan
+                                tampilan modern, responsif, dan ramah pengguna.</p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">CSS</span>
+                            </div>
+                            <div class="project-footer">
+                                <span class="local-badge"><i class="fas fa-laptop-code" aria-hidden="true"></i> Aplikasi
+                                    Lokal</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 04: Sirantrean Gikara -->
+                    <article class="project-card reveal" data-category="sistem" data-accent="yellow">
+                        <div class="project-window-bar">
+                            <span></span>
+                            <span>Laravel App</span>
+                        </div>
+                        <div class="project-media">
+                            <figure>
+                                <div class="project-img-frame" data-lightbox data-filename="sirantrean_gikara.png"
+                                    data-caption="Tampilan halaman utama Sistem Antrian Klinik">
+                                    <img src="sirantrean_gikara.png" alt="Sirantrean Gikara - Sistem Antrian Klinik" loading="lazy" decoding="async">
+                                    <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                                </div>
+                                <figcaption>Tampilan halaman utama Sistem Antrian Klinik</figcaption>
+                            </figure>
+                        </div>
+                        <div class="project-body">
+                            <h3>Sirantrean Gikara (Sistem Antrian Klinik)</h3>
+                            <p>Proyek ini merupakan aplikasi web Sistem Antrian Klinik yang dikembangkan sebagai bahan
+                                praktik menggunakan framework Laravel. Aplikasi ini mensimulasikan alur antrian pasien
+                                secara digital, mulai dari reservasi online, check-in, pemanggilan antrian, hingga
+                                pengambilan obat di apotek. Dilengkapi dengan fitur multi-role untuk admin, apoteker,
+                                dan super admin, serta tampilan display antrian real-time untuk monitor klinik. Dibangun
+                                dengan pendekatan modern menggunakan Tailwind CSS dan Vite.</p>
+                            <p class="project-note-italic">Proyek ini hanya dibuat untuk keperluan pembelajaran dan
+                                tidak dipublikasikan secara online.</p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Laravel</span>
+                                <span class="tech-tag">Tailwind CSS</span>
+                                <span class="tech-tag">Vite</span>
+                            </div>
+                            <div class="project-footer">
+                                <span class="local-badge"><i class="fas fa-lock" aria-hidden="true"></i> Keperluan
+                                    Pembelajaran</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 05: Jelajah Sulteng -->
+                    <article class="project-card reveal" data-category="sistem" data-accent="sky">
+                        <div class="project-window-bar">
+                            <span></span>
+                            <span>Sistem Informasi</span>
+                        </div>
+                        <div class="project-media">
+                            <figure>
+                                <div class="project-img-frame" data-lightbox data-filename="jelajah_sulteng.jpg"
+                                    data-caption="Tampilan halaman utama aplikasi Jelajah Sulteng">
+                                    <img src="jelajah_sulteng.jpg" alt="Jelajah Sulteng - Sistem Informasi Pariwisata Sulawesi Tengah" loading="lazy" decoding="async">
+                                    <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                                </div>
+                                <figcaption>Tampilan halaman utama aplikasi Jelajah Sulteng</figcaption>
+                            </figure>
+                        </div>
+                        <div class="project-body">
+                            <h3>Jelajah Sulteng (Sistem Informasi Pariwisata Sulawesi Tengah)</h3>
+                            <p>Proyek ini merupakan aplikasi web portal informasi dan analitik pariwisata Provinsi
+                                Sulawesi Tengah yang dikembangkan sebagai tugas mata kuliah Analisis Data Besar
+                                menggunakan Laravel, Vue 3, dan Inertia.js. Aplikasi ini menampilkan katalog 27
+                                destinasi wisata dari 13 kabupaten/kota lengkap dengan peta sebaran, penyusunan rencana
+                                perjalanan (itinerari PDF), fitur e-tiket, serta analisis sentimen ulasan pengunjung.
+                                Data kunjungan tahun 2025 dari Dinas Pariwisata dan BPS diolah melalui pipeline ETL ke
+                                dalam Data Warehouse MySQL (Star Schema) dan divisualisasikan menjadi 30 grafik
+                                interaktif berbasis ApexCharts untuk tiga peran pengguna, yaitu admin, pengelola
+                                destinasi, dan wisatawan.</p>
+                            <p class="project-note-italic">Proyek ini hanya dibuat untuk keperluan pembelajaran, tidak
+                                dipublikasikan secara online, dan bukan merupakan situs resmi Dinas Pariwisata Provinsi
+                                Sulawesi Tengah.</p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Laravel</span>
+                                <span class="tech-tag">Vue 3</span>
+                                <span class="tech-tag">Inertia.js</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">ApexCharts</span>
+                                <span class="tech-tag">Tailwind CSS</span>
+                            </div>
+                            <div class="project-footer">
+                                <span class="local-badge"><i class="fas fa-lock" aria-hidden="true"></i> Keperluan
+                                    Pembelajaran</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Proyek 06: Fresh Fruit Palu -->
+                    <article class="project-card reveal" data-category="sistem" data-accent="mint">
+                        <div class="project-window-bar">
+                            <span></span>
+                            <span>Data Mining &amp; E-Commerce</span>
+                        </div>
+                        <div class="project-media">
+                            <figure>
+                                <div class="project-img-frame" data-lightbox data-filename="fresh fruit.png"
+                                    data-caption="Tampilan Dashboard Admin Analisis Data Mining Toko Fresh Fruit">
+                                    <img src="fresh%20fruit.png" alt="Dashboard Admin Analisis Data Mining Toko Fresh Fruit" loading="lazy" decoding="async">
+                                    <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                                </div>
+                                <figcaption>Tampilan Dashboard Admin Analisis Data Mining Toko Fresh Fruit</figcaption>
+                            </figure>
+                        </div>
+                        <div class="project-body">
+                            <h3>Fresh Fruit Palu (E-Commerce &amp; Analisis Data Mining)</h3>
+                            <p>Proyek ini merupakan sistem e-commerce toko buah segar Fresh Fruit di Kota Palu yang
+                                dikembangkan sebagai tugas mata kuliah Penggalian Data dan Teks menggunakan Laravel,
+                                Vue 3, dan MySQL. Selain fitur katalog buah, zonasi pengiriman wilayah Palu, Sigi, dan
+                                Donggala, serta dukungan pembayaran digital dan COD, sistem ini mengintegrasikan
+                                algoritma K-Means Clustering di dashboard admin. Produk buah dikelompokkan secara
+                                otomatis ke dalam tiga klaster (Fast-Moving, High-Value, dan Slow-Moving) berdasarkan
+                                volume penjualan, umur stok, tingkat kesegaran, dan margin laba, dilengkapi peringatan
+                                stok menipis serta simulator diskon agar harga promo tetap aman di atas harga modal.</p>
+                            <p class="project-note-italic">Proyek ini dibuat untuk keperluan tugas mata kuliah dan
+                                tidak dipublikasikan secara online.</p>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Laravel</span>
+                                <span class="tech-tag">Vue 3</span>
+                                <span class="tech-tag">K-Means</span>
+                                <span class="tech-tag">Chart.js</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Tailwind CSS</span>
+                            </div>
+                            <div class="project-footer">
+                                <span class="local-badge"><i class="fas fa-lock" aria-hidden="true"></i> Keperluan
+                                    Pembelajaran</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Saya & Hobi Section -->
+        <section id="Hoby" class="page-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-index">02 / PROFIL</span>
+                        <h2 class="section-title">Tentang Saya &amp; Hobi</h2>
+                    </div>
+                </div>
+
+                <div class="about-card reveal">
+                    <p>
+                        Saya adalah seorang mahasiswa semester 5 Sistem Informasi di Universitas Islam Negeri Datokarama
+                        Palu.
+                        Website portofolio ini awalnya saya buat untuk mata kuliah Pemrograman Web dan terus saya
+                        kembangkan
+                        seiring bertambahnya karya yang saya bangun. Saya memiliki minat besar di bidang teknologi,
+                        desain
+                        antarmuka, dan pengembangan web. Selain itu, saya juga menyukai aktivitas outdoor seperti
+                        mendaki
+                        gunung dan berolahraga. Tujuan saya adalah untuk terus belajar, berkembang, dan menciptakan
+                        karya
+                        digital yang bermanfaat bagi banyak orang.
+                    </p>
+                    <div class="about-meta-grid">
+                        <div class="meta-box">
+                            <span>Kampus</span>
+                            <strong>UIN Datokarama</strong>
+                        </div>
+                        <div class="meta-box">
+                            <span>Program Studi</span>
+                            <strong>Sistem Informasi</strong>
+                        </div>
+                        <div class="meta-box">
+                            <span>Minat</span>
+                            <strong>Web &amp; UI/UX</strong>
+                        </div>
+                        <div class="meta-box">
+                            <span>Domisili</span>
+                            <strong>Palu, Sulteng</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-card reveal">
+                    <div class="split-media">
+                        <figure>
+                            <div class="split-img-frame" data-lightbox data-filename="hoby.jpg"
+                                data-caption="Salah satu foto hobi saya">
+                                <img src="hoby.jpg" alt="Salah satu foto hobi Nadhif" loading="lazy" decoding="async">
+                                <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                            </div>
+                            <figcaption>Salah satu foto hobi saya</figcaption>
+                        </figure>
+                    </div>
+                    <div class="split-body">
+                        <h3>Hobi Saya</h3>
+                        <ul class="hobby-pills">
+                            <li><i class="fas fa-futbol" aria-hidden="true"></i> Sepak Bola</li>
+                            <li><i class="fas fa-trophy" aria-hidden="true"></i> Futsal</li>
+                            <li><i class="fas fa-feather-pointed" aria-hidden="true"></i> Bulu Tangkis</li>
+                            <li><i class="fas fa-mountain" aria-hidden="true"></i> Mendaki Gunung</li>
+                            <li><i class="fas fa-person-running" aria-hidden="true"></i> Berlari</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pengalaman Kompetisi Futsal Section -->
+        <section id="Pengalaman" class="page-section section-surface-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-index">03 / KOMPETISI</span>
+                        <h2 class="section-title">Pengalaman Kompetisi Futsal</h2>
+                    </div>
+                    <div class="filter-bar" role="group" aria-label="Filter tahun turnamen">
+                        <button type="button" class="filter-btn is-active" data-year-filter="all">Semua (11)</button>
+                        <button type="button" class="filter-btn" data-year-filter="2021">2021</button>
+                        <button type="button" class="filter-btn" data-year-filter="2023">2023</button>
+                        <button type="button" class="filter-btn" data-year-filter="2024">2024</button>
+                        <button type="button" class="filter-btn" data-year-filter="2025">2025</button>
+                        <button type="button" class="filter-btn" data-year-filter="2026">2026</button>
+                    </div>
+                </div>
+
+                <div class="experience-grid reveal">
+                    <div class="exp-card" data-year="2021">
+                        <div class="exp-left">
+                            <span class="exp-num">01</span>
+                            <span class="exp-name">FUTSAL TOURNAMENT ASYIFA WALET CUP</span>
+                        </div>
+                        <span class="exp-year">2021</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2023">
+                        <div class="exp-left">
+                            <span class="exp-num">02</span>
+                            <span class="exp-name">TURNAMEN FUTSAL COPA HMM</span>
+                        </div>
+                        <span class="exp-year">2023</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2023">
+                        <div class="exp-left">
+                            <span class="exp-num">03</span>
+                            <span class="exp-name">MANDUA CUP VOL. III</span>
+                        </div>
+                        <span class="exp-year">2023</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2024">
+                        <div class="exp-left">
+                            <span class="exp-num">04</span>
+                            <span class="exp-name">LIGA FUTSAL PELAJAR PIALA GUBERNUR</span>
+                        </div>
+                        <span class="exp-year">2024</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2024">
+                        <div class="exp-left">
+                            <span class="exp-num">05</span>
+                            <span class="exp-name">IKA UNISA CUP</span>
+                        </div>
+                        <span class="exp-year">2024</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2024">
+                        <div class="exp-left">
+                            <span class="exp-num">06</span>
+                            <span class="exp-name">TURNAMEN FUTSAL ECONOMY CUP UNISA</span>
+                        </div>
+                        <span class="exp-year">2024</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2024">
+                        <div class="exp-left">
+                            <span class="exp-num">07</span>
+                            <span class="exp-name">PATRA SUPER LEAGUE II</span>
+                        </div>
+                        <span class="exp-year">2024</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2025">
+                        <div class="exp-left">
+                            <span class="exp-num">08</span>
+                            <span class="exp-name">FUTSAL CUP IPMBL</span>
+                        </div>
+                        <span class="exp-year">2025</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2025">
+                        <div class="exp-left">
+                            <span class="exp-num">09</span>
+                            <span class="exp-name">PATRA SUPER LEAGUE V</span>
+                        </div>
+                        <span class="exp-year">2025</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2025">
+                        <div class="exp-left">
+                            <span class="exp-num">10</span>
+                            <span class="exp-name">PORMA XII</span>
+                        </div>
+                        <span class="exp-year">2025</span>
+                    </div>
+
+                    <div class="exp-card" data-year="2026">
+                        <div class="exp-left">
+                            <span class="exp-num">11</span>
+                            <span class="exp-name">PORMA XIII</span>
+                        </div>
+                        <span class="exp-year">2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mendaki Gunung Section -->
+        <section id="Mendaki-gunung" class="page-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-index">04 / OUTDOOR</span>
+                        <h2 class="section-title">Mendaki Gunung</h2>
+                    </div>
+                </div>
+
+                <div class="split-card reveal">
+                    <div class="split-media peach-bg">
+                        <figure>
+                            <div class="split-img-frame" data-lightbox data-filename="mendaki.jpeg"
+                                data-caption="Puncak Dingin 2309 MDPL, mendaki gunung bersama komunitas @come_and_gooo">
+                                <img src="mendaki.jpeg"
+                                    alt="Mendaki gunung bersama komunitas di Puncak Dingin 2309 MDPL" loading="lazy" decoding="async">
+                                <span class="zoom-tag" aria-hidden="true">Perbesar &#8599;</span>
+                            </div>
+                            <figcaption>Puncak Dingin 2309 MDPL bersama komunitas</figcaption>
+                        </figure>
+                    </div>
+                    <div class="split-body">
+                        <span class="community-tag"><i class="fab fa-instagram" aria-hidden="true"></i>
+                            @come_and_gooo</span>
+                        <h3>Mendaki Gunung</h3>
+                        <p>
+                            Mendaki gunung untuk menikmati keindahan alam dan pemandangan yang begitu menakjubkan, serta
+                            mendapatkan manfaat kesehatan. Mendaki gunung juga bisa untuk menenangkan pikiran,
+                            mengurangi stress dan merasakan pencapaian saat berhasil sampai puncak. Tentunya saya juga
+                            mendaki tidak sendirian tetapi bersama teman-teman komunitas <strong>@come_and_gooo</strong>
+                            yang bermakna kita datang dan pergi, sesuai dengan tujuannya ke gunung datang untuk melihat
+                            pemandangan dan pulang setelah puas dengan keindahan alam yang diciptakan Tuhan.
+                        </p>
+                        <p><strong>Jika ingin melihat Instagram kami, silakan klik di bawah ini.</strong></p>
+                        <div>
+                            <a href="https://www.instagram.com/come_and_gooo?igsh=b2twMmZrczBvdmVx"
+                                class="button primary" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-instagram" aria-hidden="true"></i> Lihat Instagram <i
+                                    class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info reveal">
+                    <span class="section-index">05 / KONTAK</span>
+                    <h2>Hubungi Saya</h2>
+                    <p>Silakan kirim email langsung atau tinggalkan pesan anonim melalui formulir di samping.</p>
+
+                    <div class="email-row">
+                        <a class="contact-email-card" href="mailto:nadhifazhar19@gmail.com">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span>nadhifazhar19@gmail.com</span>
+                        </a>
+                        <button type="button" class="button" id="copyEmailBtn" data-email="nadhifazhar19@gmail.com">
+                            <i class="far fa-copy" aria-hidden="true"></i> Salin
+                        </button>
+                    </div>
+
+                    <div class="footer-socials">
+                        <a class="button" href="https://www.linkedin.com/in/nadhif-azhar-5979ab395" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                        </a>
+                        <a class="button" href="sosial-media.html">
+                            <i class="fas fa-share-nodes" aria-hidden="true"></i> Sosial Media
+                        </a>
+                    </div>
+                </div>
+
+                <div class="message-form-window reveal">
+                    <div class="form-window-bar">
+                        <span></span>
+                        <span aria-hidden="true">&#9679; &#9679; &#9679;</span>
+                    </div>
+                    <div class="form-window-body">
+                        <h3>Kirim Pesan Anonim</h3>
+                        <p>Tinggalkan pesan, kesan, atau saran untuk saya tanpa perlu login!</p>
+                        <form id="anonMessageForm">
+                            <input type="hidden" name="access_key" value="7e81bcaf-e9c7-4ef1-a051-eed20150aacf">
+                            <div class="form-group">
+                                <input type="text" name="name" aria-label="Nama (opsional)" id="senderName"
+                                    placeholder="Nama / Username (Kosongkan jika Anonim)">
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" aria-label="Pesan" id="senderMessage" rows="4"
+                                    placeholder="Tulis pesan Anda di sini..." required></textarea>
+                            </div>
+                            <label class="reply-toggle" for="wantReplyToggle">
+                                <input type="checkbox" id="wantReplyToggle">
+                                <span class="checkbox-box" aria-hidden="true"><i class="fas fa-check"></i></span>
+                                <span>Kirimkan balasan ke email saya</span>
+                            </label>
+                            <div class="form-group reply-email-wrap" id="replyEmailWrap" hidden>
+                                <input type="email" name="email" aria-label="Alamat email untuk balasan"
+                                    id="senderEmail" placeholder="Alamat email untuk menerima balasan">
+                            </div>
+                            <button type="submit" id="submitBtn" class="button submit-btn">
+                                Kirim Pesan <i class="fas fa-paper-plane btn-arrow" aria-hidden="true"></i>
+                            </button>
+                            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Nadhif Azhar</span>
+                <a class="back-to-top" href="#home">Kembali ke atas <i class="fas fa-arrow-up"
+                        aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Retro OS Preview Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+        <div class="lightbox-window">
+            <div class="lightbox-bar">
+                <span id="lightboxTitle">Pratinjau</span>
+                <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="lightbox-content">
+                <img id="lightboxImg" src="" alt="">
+                <p class="lightbox-caption" id="lightboxCaption"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=18"></script>
+</body>
+
+</html>
