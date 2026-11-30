@@ -5,6 +5,12 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     // -----------------------------------------------------------------
+    // 0. WELCOME ENTRY GATE (100% RELIABLE AUDIO START ON ALL DEVICES)
+    // -----------------------------------------------------------------
+    const welcomeGate = document.getElementById('welcomeGate');
+    const enterWithMusicBtn = document.getElementById('enterWithMusicBtn');
+
+    // -----------------------------------------------------------------
     // 1. TOP SCROLL PROGRESS, STICKY NAV & ACTIVE SECTION TRACKING
     // -----------------------------------------------------------------
     const nav = document.getElementById('siteNav');
@@ -169,9 +175,36 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        tryAutoplay();
-        audio.addEventListener('canplay', tryAutoplay, { once: true });
-        window.addEventListener('load', tryAutoplay, { once: true });
+        const dismissWelcomeGate = (shouldPlay) => {
+            if (welcomeGate) {
+                welcomeGate.classList.add('is-dismissed');
+            }
+            document.body.classList.remove('gate-locked');
+
+            if (shouldPlay) {
+                userPaused = false;
+                audio.muted = false;
+                const p = audio.play();
+                if (p !== undefined) {
+                    p.then(() => removeUnlockListeners()).catch(() => bindUnlockListeners());
+                }
+            } else {
+                userPaused = true;
+                removeUnlockListeners();
+                audio.pause();
+            }
+        };
+
+        if (enterWithMusicBtn) {
+            enterWithMusicBtn.addEventListener('click', () => dismissWelcomeGate(true));
+        }
+
+        // Jika tidak ada welcome gate, coba autoplay langsung
+        if (!welcomeGate) {
+            tryAutoplay();
+            audio.addEventListener('canplay', tryAutoplay, { once: true });
+            window.addEventListener('load', tryAutoplay, { once: true });
+        }
 
         musicBtn.addEventListener('click', async () => {
             removeUnlockListeners();

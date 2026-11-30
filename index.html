@@ -15,10 +15,10 @@
     <meta name="twitter:description" content="Portofolio Nadhif Azhar, mahasiswa Sistem Informasi UIN Datokarama Palu.">
     <meta name="twitter:image" content="Nadhif.jpg">
     <meta name="theme-color" content="#faf7f0">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
     <title>Portofolio Nadhif Azhar</title>
-    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="style.css?v=20">
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
@@ -29,7 +29,36 @@
         rel="stylesheet">
 </head>
 
-<body>
+<body class="gate-locked">
+    <!-- Welcome Entry Gate (Ensures 100% Reliable Music Playback Across All Browsers & Phones) -->
+    <div class="welcome-gate" id="welcomeGate" role="dialog" aria-modal="true" aria-label="Selamat datang di Portofolio Nadhif Azhar">
+        <div class="welcome-window">
+            <div class="welcome-bar">
+                <span></span>
+                <span class="window-controls" aria-hidden="true">
+                    <span class="win-dot dot-red"></span>
+                    <span class="win-dot dot-yellow"></span>
+                    <span class="win-dot dot-green"></span>
+                </span>
+            </div>
+            <div class="welcome-body">
+                <img src="logo.png" alt="Logo Nadhif Azhar" class="welcome-logo">
+                <span class="welcome-tag">Portofolio</span>
+                <h2>Nadhif Azhar</h2>
+                <p>Sistem Informasi, UIN Datokarama Palu</p>
+                <div class="welcome-track">
+                    <i class="fas fa-music" aria-hidden="true"></i>
+                    <span>Musik latar: Tulus - Interaksi</span>
+                </div>
+                <div class="welcome-actions">
+                    <button type="button" id="enterWithMusicBtn" class="button primary welcome-btn">
+                        Buka Portofolio <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Top Scroll Progress -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -708,7 +737,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=18"></script>
+    <script src="script.js?v=20"></script>
 </body>
 
 </html>

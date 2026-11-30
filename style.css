@@ -107,6 +107,121 @@ button, input, textarea {
     color: var(--ink);
 }
 
+/* ===== WELCOME ENTRY GATE (NEO-BRUTALISM) ===== */
+body.gate-locked {
+    overflow: hidden;
+}
+
+.welcome-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(to right, rgba(22, 22, 24, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 22, 24, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    transition: transform 0.55s var(--ease), opacity 0.45s var(--ease), visibility 0.55s ease;
+}
+
+.welcome-gate.is-dismissed {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-window {
+    width: min(26rem, 100%);
+    background: var(--surface);
+    border: var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.welcome-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1rem;
+    background: var(--mint);
+    border-bottom: var(--line);
+}
+
+.welcome-body {
+    padding: 2rem 1.75rem 1.85rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.welcome-logo {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 1.05rem;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--lavender);
+}
+
+.welcome-tag {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.22rem 0.7rem;
+    background: var(--lavender);
+    border: var(--line-thin);
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.7rem;
+}
+
+.welcome-body h2 {
+    font-size: clamp(1.85rem, 6vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.35rem;
+}
+
+.welcome-body p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.25rem;
+}
+
+.welcome-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.42rem 0.85rem;
+    background: var(--paper);
+    border: var(--line-thin);
+    border-radius: var(--radius-pill);
+    margin-bottom: 1.45rem;
+}
+
+.welcome-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.welcome-btn {
+    width: 100%;
+    padding: 0.85rem 1.4rem;
+    font-size: 1rem;
+}
+
 /* ===== TOP SCROLL PROGRESS BAR ===== */
 .scroll-progress {
     position: fixed;

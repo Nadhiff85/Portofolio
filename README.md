@@ -23,7 +23,7 @@ Website portofolio pribadi **Nadhif Azhar**, mahasiswa semester 5 Program Studi 
 ├── script.js             # Interaktivitas (filter, audio player, lightbox, form)
 ├── sosial-media.html     # Halaman tautan media sosial
 ├── sosial-media.css      # Stylesheet halaman sosial media
-├── favicon.svg           # Ikon tab browser
+├── logo.png              # Logo & ikon tab browser
 └── *.jpg / *.jpeg / *.png / *.mp4  # Aset gambar & audio
 ```
 
